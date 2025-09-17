@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Bot, Sparkles, Zap } from "lucide-react";
+import { renderTextWithLinks } from "../utils/linkParser";
 
 interface TypingIndicatorProps {
   currentResponse: string;
@@ -25,7 +26,7 @@ export const TypingIndicator: React.FC<TypingIndicatorProps> = ({
       if (currentResponse.length > displayedText.length) {
         const timer = setTimeout(() => {
           setDisplayedText((prev) => currentResponse.slice(0, prev.length + 1));
-        }, 30); // Slightly slower for better visual effect
+        }, 2); // Fast typing animation
 
         return () => clearTimeout(timer);
       }
@@ -117,7 +118,9 @@ export const TypingIndicator: React.FC<TypingIndicatorProps> = ({
 
           {currentResponse ? (
             <div className="text-sm leading-relaxed whitespace-pre-wrap relative z-10">
-              <span className="animate-text-reveal">{displayedText}</span>
+              <span className="animate-text-reveal">
+                {renderTextWithLinks(displayedText)}
+              </span>
               {/* Enhanced cursor */}
               <span
                 className={`inline-block w-0.5 h-5 bg-gradient-to-b from-blue-600 to-blue-800 ml-0.5 transition-opacity duration-100 ${

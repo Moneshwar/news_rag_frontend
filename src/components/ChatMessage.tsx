@@ -1,6 +1,7 @@
 import React from "react";
 import { ChatMessage as ChatMessageType } from "../types/chat";
 import { User, Bot } from "lucide-react";
+import { renderTextWithLinks } from "../utils/linkParser";
 
 interface ChatMessageProps {
   message: ChatMessageType;
@@ -29,9 +30,9 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
               : "bg-gradient-to-br from-white via-gray-50 to-gray-100 text-gray-900 border border-gray-200"
           }`}
         >
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">
-            {content}
-          </p>
+          <div className="text-sm leading-relaxed whitespace-pre-wrap">
+            {renderTextWithLinks(content, isUser)}
+          </div>
         </div>
         <p className="text-xs text-gray-500 mt-1 px-2 flex items-center gap-1">
           {isUser ? (
